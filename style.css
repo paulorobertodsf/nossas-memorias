@@ -1,0 +1,92 @@
+:root {
+  --fundo: #fff5f0;
+  --rosa: #e8627c;
+  --texto: #4a3b3b;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Quicksand", system-ui, sans-serif;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at 15% 10%, #ffe0e6 0, transparent 40%),
+    radial-gradient(circle at 85% 90%, #ffe9d6 0, transparent 40%),
+    var(--fundo);
+  min-height: 100vh;
+}
+
+header { text-align: center; padding: 56px 16px 20px; }
+.subtitulo { margin: 0; font-family: "Caveat", cursive; font-size: 1.6rem; color: #a08080; }
+h1 {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  color: var(--rosa);
+  line-height: 1.05;
+}
+.contador { margin: 12px 0 0; font-weight: 600; color: var(--rosa); letter-spacing: .03em; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+
+.mural {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 36px 28px;
+  align-items: start;
+}
+
+.polaroid {
+  position: relative;
+  margin: 0;
+  padding: 12px 12px 8px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(80, 40, 40, .18);
+  transform: rotate(var(--rot));
+  transition: transform .2s ease, box-shadow .2s ease;
+  cursor: pointer;
+}
+.polaroid:hover, .polaroid:focus-visible {
+  transform: rotate(0deg) scale(1.04);
+  box-shadow: 0 12px 28px rgba(80, 40, 40, .28);
+  z-index: 2;
+  outline: none;
+}
+.polaroid img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; background: #eee; }
+.polaroid figcaption {
+  font-family: "Caveat", cursive;
+  font-size: 1.45rem;
+  text-align: center;
+  padding: 10px 4px 6px;
+  line-height: 1.1;
+}
+.polaroid small { display: block; font-family: "Quicksand", sans-serif; font-size: .7rem; color: #a08080; margin-top: 4px; }
+
+.fita {
+  position: absolute;
+  top: -12px; left: 50%;
+  width: 80px; height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 214, 140, .7);
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+
+footer { text-align: center; padding: 24px; color: #b89a9a; font-family: "Caveat", cursive; font-size: 1.3rem; }
+
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(30, 15, 15, .85);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; z-index: 10; cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; text-align: center; max-width: 100%; }
+.lightbox img { max-width: 100%; max-height: 80vh; border: 10px solid #fff; border-radius: 2px; }
+.lightbox figcaption { color: #fff; font-family: "Caveat", cursive; font-size: 1.8rem; margin-top: 12px; }
+
+@media (max-width: 520px) {
+  .mural { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+  .polaroid { padding: 8px 8px 4px; }
+  .polaroid figcaption { font-size: 1.15rem; }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#84fab0"/><stop offset="1" stop-color="#8fd3f4"/></linearGradient></defs>
+<rect width="900" height="900" fill="url(#g)"/>
+<circle cx="675.0" cy="225.0" r="108.0" fill="#fff" opacity=".55"/>
+<path d="M0 720.0 Q 270.0 540.0 495.00000000000006 702.0 T 900 630.0 V900 H0Z" fill="#fff" opacity=".35"/>
+<text x="450.0" y="450.0" font-size="198.0" text-anchor="middle" dominant-baseline="middle">📷</text>
+</svg>
