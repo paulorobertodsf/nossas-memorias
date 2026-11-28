@@ -170,7 +170,7 @@ $("abrir-envio").addEventListener("click", () => {
 });
 
 $("chave-salvar").addEventListener("click", async () => {
-  const v = $("chave-input").value.trim();
+  const v = $("chave-input").value.trim().replace(/^["\']|["\']$/g, "");
   const erro = $("chave-erro");
   erro.textContent = "";
   if (!v) return;
@@ -181,7 +181,13 @@ $("chave-salvar").addEventListener("click", async () => {
     $("chave-input").value = "";
     mostrarPasso();
     render();
-  } catch { erro.textContent = "Essa chave não funcionou. Confira se copiou inteira."; }
+  } catch (e) {
+    erro.textContent = e.status === 401
+      ? "O GitHub recusou essa chave (incompleta, errada ou expirada)."
+      : e.status === 403 || e.status === 404
+        ? "Essa chave não tem acesso a este repositório. Gere outra apontando para ele."
+        : "Não consegui falar com o GitHub agora (" + (e.status || e.message) + "). Tente de novo.";
+  }
 });
 
 $("sair").addEventListener("click", () => {
