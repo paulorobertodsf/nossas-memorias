@@ -15,10 +15,13 @@
   </header>
 
   <main>
+    <p class="vazio" id="vazio" hidden>O mural está vazio por enquanto 💕<br>Toque em “Adicionar fotos” para colocar a primeira.</p>
     <section class="mural" id="mural" aria-label="Fotos"></section>
   </main>
 
   <footer>feito com ♥</footer>
+
+  <button class="adicionar" id="abrir-envio" type="button">＋ Adicionar fotos</button>
 
   <div class="lightbox" id="lightbox" hidden>
     <figure>
@@ -27,7 +30,29 @@
     </figure>
   </div>
 
-  <script src="fotos.js"></script>
+  <dialog id="dialogo">
+    <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+
+    <div id="passo-chave">
+      <h2>Só uma vez 🔑</h2>
+      <p>Cole aqui a chave de acesso que você recebeu. Ela fica salva só neste aparelho.</p>
+      <input id="chave-input" type="password" placeholder="cole a chave aqui" autocomplete="off">
+      <button class="botao" id="chave-salvar" type="button">Salvar</button>
+      <p class="erro" id="chave-erro"></p>
+    </div>
+
+    <div id="passo-fotos" hidden>
+      <h2>Adicionar fotos</h2>
+      <label class="botao" for="arquivos">Escolher fotos</label>
+      <input type="file" id="arquivos" accept="image/*" multiple hidden>
+      <ul id="lista-envio"></ul>
+      <button class="botao principal" id="enviar" type="button" disabled>Enviar para o mural</button>
+      <p class="status" id="status" role="status"></p>
+      <button class="link" id="sair" type="button">Sair deste aparelho</button>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
