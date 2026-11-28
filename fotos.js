@@ -3,8 +3,7 @@
 // ======================================================
 
 const CONFIG = {
-  titulo: "Paulo & Ela",          // troque pelos nomes de vocês
-  inicioNamoro: "2024-02-14",     // data que vocês começaram (AAAA-MM-DD)
+  titulo: "Nossas Memórias",      // título que aparece no topo
 };
 
 // Para adicionar uma foto:

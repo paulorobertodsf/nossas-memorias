@@ -4,17 +4,7 @@ const lbImg = document.getElementById("lightbox-img");
 const lbLegenda = document.getElementById("lightbox-legenda");
 
 document.getElementById("titulo").textContent = CONFIG.titulo;
-document.title = CONFIG.titulo + " — Nossas Memórias";
-
-// Contador de dias juntos
-(function () {
-  const inicio = new Date(CONFIG.inicioNamoro + "T00:00:00");
-  const dias = Math.floor((Date.now() - inicio) / 86400000);
-  if (!isNaN(dias) && dias >= 0) {
-    document.getElementById("contador").textContent =
-      "♥ " + dias.toLocaleString("pt-BR") + " dias juntos ♥";
-  }
-})();
+document.title = CONFIG.titulo;
 
 // Monta as fotos (cada uma com uma inclinação levemente diferente)
 FOTOS.forEach((foto, i) => {
