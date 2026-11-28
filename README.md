@@ -24,5 +24,6 @@ A chave só dá acesso a este repositório. Quando expirar, é só gerar outra e
 ## Como funciona
 - As fotos ficam em `fotos/` e a lista (legendas e datas) em `fotos.json`.
 - Ao enviar, cada foto é reduzida (lado maior 1600 px) e enviada pela API do GitHub; o site republica sozinho em ~1 minuto.
+- Cada foto tem um mês/ano ("Quando foi?"). O mural mostra as mais recentes primeiro; foto sem mês usa o dia do envio.
 - Com a chave salva, aparece um **×** em cada foto para removê-la.
 - Repositório, branch e título: `config.js`.

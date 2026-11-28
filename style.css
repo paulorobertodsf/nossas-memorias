@@ -133,3 +133,5 @@ dialog input[type="password"], dialog li input {
 #lista-envio li { display: flex; gap: 10px; align-items: center; }
 #lista-envio img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; flex: none; }
 #lista-envio li div { display: grid; gap: 6px; flex: 1; min-width: 0; }
+.campo-data { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: #a08080; }
+.campo-data input { flex: 1; min-width: 0; }

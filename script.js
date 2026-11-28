@@ -21,12 +21,20 @@ if (mHash) {
 }
 
 /* ---------- mural ---------- */
+const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+const ehMes = (d) => /^\d{4}-\d{2}$/.test(d || "");
+const formatarData = (d) => (ehMes(d) ? `${MESES[+d.slice(5) - 1]} ${d.slice(0, 4)}` : d || "");
+const enviadaEm = (f) => { const m = (f.arquivo || "").match(/(\d{13})/); return m ? +m[1] : Date.now(); };
+// Mais recentes primeiro: usa o mês escolhido; sem mês, usa o dia em que foi enviada
+const mesDe = (f) => (ehMes(f.data) ? f.data : new Date(enviadaEm(f)).toISOString().slice(0, 7));
+const ordenar = (a, b) => mesDe(b).localeCompare(mesDe(a)) || enviadaEm(b) - enviadaEm(a);
+
 function render() {
   mural.replaceChildren();
   vazio.hidden = fotos.length > 0;
   document.body.classList.toggle("editavel", !!getChave());
 
-  fotos.forEach((foto, i) => {
+  [...fotos].sort(ordenar).forEach((foto, i) => {
     const inclinacao = (((i * 37) % 11) - 5) * 0.9;
     const el = document.createElement("figure");
     el.className = "polaroid";
@@ -41,7 +49,7 @@ function render() {
     cap.textContent = foto.legenda || "";
     if (foto.data) {
       const s = document.createElement("small");
-      s.textContent = foto.data;
+      s.textContent = formatarData(foto.data);
       cap.appendChild(s);
     }
     const x = Object.assign(document.createElement("button"), {
@@ -54,7 +62,7 @@ function render() {
     const abrir = () => {
       lbImg.src = img.src;
       lbImg.alt = img.alt;
-      lbLegenda.textContent = [foto.legenda, foto.data].filter(Boolean).join(" · ");
+      lbLegenda.textContent = [foto.legenda, formatarData(foto.data)].filter(Boolean).join(" · ");
       lightbox.hidden = false;
     };
     el.addEventListener("click", abrir);
@@ -76,9 +84,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.h
 
 /* ---------- GitHub (usado só para salvar/remover fotos) ---------- */
 async function gh(caminho, { method = "GET", body, chave } = {}) {
-  const r = await fetch(`https://api.github.com/repos/${CONFIG.repo}${caminho ? "/" + caminho : ""}`, {
+  const antiCache = method === "GET" ? (caminho.includes("?") ? "&" : "?") + "t=" + Date.now() : "";
+  const r = await fetch(`https://api.github.com/repos/${CONFIG.repo}${caminho ? "/" + caminho : ""}${antiCache}`, {
     method,
-    cache: "no-store",
     headers: {
       Authorization: `Bearer ${chave || getChave()}`,
       Accept: "application/vnd.github+json",
@@ -173,7 +181,9 @@ $("chave-salvar").addEventListener("click", async () => {
   const v = $("chave-input").value.trim().replace(/^["\']|["\']$/g, "");
   const erro = $("chave-erro");
   erro.textContent = "";
-  if (!v) return;
+  if (!v) { erro.textContent = "Cole a chave no campo acima."; return; }
+  const btn = $("chave-salvar");
+  btn.disabled = true; btn.textContent = "Verificando…";
   try {
     const repo = await gh("", { chave: v });
     if (repo.permissions && !repo.permissions.push) throw Object.assign(new Error(), { status: 403 });
@@ -187,7 +197,7 @@ $("chave-salvar").addEventListener("click", async () => {
       : e.status === 403 || e.status === 404
         ? "Essa chave não tem acesso a este repositório. Gere outra apontando para ele."
         : "Não consegui falar com o GitHub agora (" + (e.status || e.message) + "). Tente de novo.";
-  }
+  } finally { btn.disabled = false; btn.textContent = "Salvar"; }
 });
 
 $("sair").addEventListener("click", () => {
@@ -205,11 +215,14 @@ $("arquivos").addEventListener("change", (e) => {
     const li = document.createElement("li");
     const img = Object.assign(document.createElement("img"), { src: URL.createObjectURL(s.arquivo), alt: "" });
     const leg = Object.assign(document.createElement("input"), { placeholder: "Legenda (opcional)", maxLength: 60 });
-    const dt = Object.assign(document.createElement("input"), { placeholder: "Quando? ex: Fev 2025", maxLength: 20 });
+    const dt = Object.assign(document.createElement("input"), { type: "month", max: new Date().toISOString().slice(0, 7) });
+    const rotulo = document.createElement("label");
+    rotulo.className = "campo-data";
+    rotulo.append("Quando foi? ", dt);
     leg.addEventListener("input", () => (s.legenda = leg.value.trim()));
-    dt.addEventListener("input", () => (s.data = dt.value.trim()));
+    dt.addEventListener("input", () => (s.data = dt.value));
     const campos = document.createElement("div");
-    campos.append(leg, dt);
+    campos.append(leg, rotulo);
     li.append(img, campos);
     lista.appendChild(li);
   });
