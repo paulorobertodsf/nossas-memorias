@@ -16,7 +16,7 @@ body {
   min-height: 100vh;
 }
 
-header { text-align: center; padding: 64px 16px 24px; }
+header { text-align: center; padding: 20px 16px 4px; }
 h1 {
   margin: 0;
   font-family: "Caveat", cursive;
@@ -26,7 +26,7 @@ h1 {
   line-height: 1.05;
 }
 
-main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px 16px 40px; }
 
 .mural {
   display: grid;
